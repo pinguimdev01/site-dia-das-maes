@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Minha Mãe ❤️</title>
+
+    <!-- FONTES -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            overflow-x:hidden;
+            background:linear-gradient(-45deg,#fff0f6,#ffe4ec,#fff5f8,#ffe0eb);
+            background-size:400% 400%;
+            animation:bgAnimation 12s ease infinite;
+            color:#4a2c35;
+        }
+
+        @keyframes bgAnimation{
+
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        /* PARTICULAS */
+
+        .particles{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            overflow:hidden;
+            z-index:-1;
+        }
+
+        .heart{
+            position:absolute;
+            bottom:-50px;
+            color:rgba(255,105,180,0.25);
+            animation:floatUp linear infinite;
+        }
+
+        @keyframes floatUp{
+
+            0%{
+                transform:translateY(0) rotate(0deg) scale(0.7);
+                opacity:0;
+            }
+
+            20%{
+                opacity:1;
+            }
+
+            100%{
+                transform:translateY(-120vh) rotate(360deg) scale(1.3);
+                opacity:0;
+            }
+        }
+
+        /* HEADER */
+
+        header{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:40px;
+            position:relative;
+        }
+
+        .hero{
+            max-width:950px;
+            animation:fadeIn 2s ease;
+        }
+
+        .hero h1{
+            font-family:'Great Vibes', cursive;
+            font-size:6rem;
+            color:#d81b60;
+            margin-bottom:20px;
+
+            animation:glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow{
+
+            from{
+                text-shadow:0 0 10px rgba(255,105,180,0.3);
+            }
+
+            to{
+                text-shadow:
+                0 0 20px rgba(255,105,180,0.8),
+                0 0 40px rgba(255,105,180,0.4);
+            }
+        }
+
+        .hero p{
+            font-size:1.3rem;
+            line-height:2;
+            margin-bottom:35px;
+        }
+
+        .typing{
+            font-size:1.3rem;
+            color:#d81b60;
+            font-weight:600;
+            min-height:50px;
+            margin-bottom:30px;
+        }
+
+        /* BOTÃO */
+
+        .btn{
+            display:inline-block;
+            padding:18px 40px;
+            border-radius:60px;
+            background:linear-gradient(45deg,#ff4f88,#ff80ab);
+            color:white;
+            text-decoration:none;
+            font-weight:600;
+            overflow:hidden;
+            position:relative;
+            transition:0.4s;
+
+            box-shadow:0 10px 30px rgba(255,77,136,0.4);
+        }
+
+        .btn:hover{
+            transform:translateY(-5px) scale(1.05);
+            box-shadow:0 20px 40px rgba(255,77,136,0.5);
+        }
+
+        .btn::before{
+
+            content:'';
+
+            position:absolute;
+
+            top:0;
+            left:-100%;
+
+            width:100%;
+            height:100%;
+
+            background:rgba(255,255,255,0.4);
+
+            transform:skewX(-25deg);
+        }
+
+        .btn:hover::before{
+            animation:shine 1s;
+        }
+
+        @keyframes shine{
+
+            100%{
+                left:120%;
+            }
+        }
+
+        /* SEÇÕES */
+
+        section{
+            padding:100px 10%;
+        }
+
+        .card{
+
+            position:relative;
+
+            background:rgba(255,255,255,0.65);
+
+            border:1px solid rgba(255,255,255,0.4);
+
+            backdrop-filter:blur(12px);
+
+            border-radius:30px;
+
+            padding:60px;
+
+            box-shadow:0 15px 40px rgba(0,0,0,0.08);
+
+            overflow:hidden;
+
+            transition:0.5s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px) scale(1.01);
+        }
+
+        .card::before{
+
+            content:'';
+
+            position:absolute;
+
+            inset:-2px;
+
+            border-radius:30px;
+
+            padding:2px;
+
+            background:linear-gradient(45deg,#ff80ab,#ff4081,#ff80ab);
+
+            -webkit-mask:
+                linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+
+            -webkit-mask-composite:xor;
+
+            mask-composite:exclude;
+
+            animation:borderGlow 4s linear infinite;
+        }
+
+        @keyframes borderGlow{
+
+            0%{
+                filter:hue-rotate(0deg);
+            }
+
+            100%{
+                filter:hue-rotate(360deg);
+            }
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:4rem;
+            margin-bottom:50px;
+            color:#c2185b;
+            font-family:'Great Vibes', cursive;
+
+            animation:pulse 3s infinite;
+        }
+
+        @keyframes pulse{
+
+            0%{
+                transform:scale(1);
+            }
+
+            50%{
+                transform:scale(1.03);
+            }
+
+            100%{
+                transform:scale(1);
+            }
+        }
+
+        .poema{
+            text-align:center;
+            font-size:1.2rem;
+            line-height:2.2;
+        }
+
+        .frase{
+            margin-top:50px;
+            text-align:center;
+            font-size:2rem;
+            color:#d81b60;
+            font-weight:700;
+
+            animation:heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat{
+
+            0%{
+                transform:scale(1);
+            }
+
+            25%{
+                transform:scale(1.05);
+            }
+
+            40%{
+                transform:scale(1);
+            }
+
+            60%{
+                transform:scale(1.08);
+            }
+
+            100%{
+                transform:scale(1);
+            }
+        }
+
+        footer{
+            text-align:center;
+            padding:40px;
+            color:#7a4d5b;
+        }
+
+        /* ANIMAÇÕES */
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* MENSAGENS */
+
+        .floating-message{
+
+            position:fixed;
+
+            background:rgba(255,255,255,0.85);
+
+            padding:15px 25px;
+
+            border-radius:20px;
+
+            backdrop-filter:blur(10px);
+
+            color:#d81b60;
+
+            font-weight:600;
+
+            box-shadow:0 10px 30px rgba(0,0,0,0.12);
+
+            animation:floatMessage 4s ease forwards;
+
+            z-index:9999;
+        }
+
+        @keyframes floatMessage{
+
+            0%{
+                opacity:0;
+                transform:translateY(30px) scale(0.8);
+            }
+
+            20%{
+                opacity:1;
+                transform:translateY(0) scale(1);
+            }
+
+            80%{
+                opacity:1;
+            }
+
+            100%{
+                opacity:0;
+                transform:translateY(-50px) scale(0.9);
+            }
+        }
+
+        /* CURSOR */
+
+        .cursor-glow{
+
+            width:25px;
+            height:25px;
+
+            border-radius:50%;
+
+            position:fixed;
+
+            background:rgba(255,105,180,0.35);
+
+            pointer-events:none;
+
+            transform:translate(-50%,-50%);
+
+            filter:blur(8px);
+
+            z-index:99999;
+        }
+
+        /* RESPONSIVO */
+
+        @media(max-width:768px){
+
+            .hero h1{
+                font-size:4rem;
+            }
+
+            .hero p{
+                font-size:1.05rem;
+            }
+
+            .section-title{
+                font-size:2.7rem;
+            }
+
+            .card{
+                padding:35px;
+            }
+
+            .poema{
+                font-size:1rem;
+                line-height:2;
+            }
+
+            .frase{
+                font-size:1.5rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <header>
+
+        <div class="hero">
+
+            <h1>Feliz Dia das Mães ❤️</h1>
+
+            <div class="typing"></div>
+
+            <p>
+                Mãe...
+                nenhuma palavra no mundo consegue explicar
+                o tamanho do amor que eu sinto por você.
+
+                Você foi meu abraço nos dias difíceis,
+                minha força quando eu pensei em desistir
+                e minha paz quando tudo parecia impossível.
+            </p>
+
+            <a href="#poema" class="btn">
+                Abrir Meu Coração 💌
+            </a>
+
+        </div>
+
+    </header>
+
+    <section id="poema">
+
+        <div class="card">
+
+            <h2 class="section-title">
+                Um Poema Para Você 🌹
+            </h2>
+
+            <div class="poema">
+
+                <p>
+                    Mãe...<br><br>
+
+                    Se eu pudesse escolher alguém
+                    para estar comigo em todas as vidas,
+                    eu escolheria você novamente.<br><br>
+
+                    Porque foi seu amor
+                    que transformou meus medos em coragem,
+                    minhas lágrimas em força
+                    e meus sonhos em esperança.<br><br>
+
+                    Você é a luz que ilumina meus dias,
+                    o abraço que cura minha alma
+                    e o coração mais lindo que eu conheço.<br><br>
+
+                    Obrigado por cada conselho,
+                    cada oração silenciosa,
+                    cada noite sem dormir,
+                    e por nunca desistir de mim.<br><br>
+
+                    Talvez eu nunca consiga retribuir
+                    tudo o que você fez,
+                    mas quero que saiba
+                    que o maior orgulho da minha vida
+                    é ser seu filho(a). ❤️
+                </p>
+
+            </div>
+
+            <div class="frase">
+                Eu te amo infinitamente 💖
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Feito com todo amor do mundo de vinicius para a melhor mãe ❤️
+    </footer>
+
+    <script>
+
+        const particles = document.getElementById('particles');
+
+        /* CORAÇÕES */
+
+        function createHeart(){
+
+            const heart = document.createElement('div');
+
+            heart.classList.add('heart');
+
+            heart.innerHTML = '❤';
+
+            heart.style.left =
+                Math.random() * 100 + 'vw';
+
+            heart.style.fontSize =
+                Math.random() * 25 + 15 + 'px';
+
+            heart.style.animationDuration =
+                Math.random() * 5 + 6 + 's';
+
+            particles.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            },12000);
+        }
+
+        setInterval(createHeart,250);
+
+        /* TEXTO DIGITANDO */
+
+        const typingText =
+            document.querySelector('.typing');
+
+        const text =
+            "Mãe, você é meu maior presente ❤️";
+
+        let index = 0;
+
+        function typeWriter(){
+
+            if(index < text.length){
+
+                typingText.innerHTML +=
+                    text.charAt(index);
+
+                index++;
+
+                setTimeout(typeWriter,80);
+            }
+        }
+
+        setTimeout(typeWriter,1200);
+
+        /* ALERTA */
+
+        setTimeout(() => {
+
+            alert(
+                "✨ Feliz Dia das Mães ✨\n\nObrigado por todo amor, carinho e dedicação ❤️"
+            );
+
+        },3000);
+
+        /* PARALLAX */
+
+        window.addEventListener('scroll', () => {
+
+            const scroll = window.scrollY;
+
+            document.querySelector('.hero').style.transform =
+                `translateY(${scroll * 0.2}px)`;
+        });
+
+        /* MENSAGENS */
+
+        const messages = [
+
+            "Seu abraço é meu lugar favorito ❤️",
+            "Você é meu maior orgulho 🌹",
+            "Obrigado por tudo ✨",
+            "Você merece o mundo 💖",
+            "Te amo infinitamente 💕"
+
+        ];
+
+        function floatingMessage(){
+
+            const msg =
+                document.createElement('div');
+
+            msg.classList.add('floating-message');
+
+            msg.innerHTML =
+                messages[Math.floor(Math.random() * messages.length)];
+
+            msg.style.left =
+                Math.random() * 80 + 10 + 'vw';
+
+            msg.style.top =
+                Math.random() * 80 + 10 + 'vh';
+
+            document.body.appendChild(msg);
+
+            setTimeout(() => {
+                msg.remove();
+            },4000);
+        }
+
+        setInterval(floatingMessage,5000);
+
+        /* CURSOR */
+
+        const cursor =
+            document.createElement('div');
+
+        cursor.classList.add('cursor-glow');
+
+        document.body.appendChild(cursor);
+
+        document.addEventListener('mousemove',(e)=>{
+
+            cursor.style.left = e.clientX + 'px';
+
+            cursor.style.top = e.clientY + 'px';
+
+        });
+
+    </script>
+
+</body>
+
+</html>
